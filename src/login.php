@@ -4,6 +4,18 @@ require_once 'config.php';
 if (session_status() === PHP_SESSION_NONE)
     session_start();
 
+// Security headers
+header('X-Content-Type-Options: nosniff');
+header('X-Frame-Options: DENY');
+header('X-XSS-Protection: "1; mode=block"');
+header('Referrer-Policy: strict-origin-when-cross-origin');
+
+// Ensure session cookie is HTTP-only if not in demo mode
+if (ini_get('session.cookie_httponly') === false) {
+    ini_set('session.cookie_httponly', true);
+}
+?>
+
 $error = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
